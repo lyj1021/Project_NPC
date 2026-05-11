@@ -1,0 +1,25 @@
+# Root repo — keep secrets and heavy build artifacts out of Git
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python (legacy scaffold)
+__pycache__/
+*.py[cod]
+.venv/
+
+# Next.js app (subfolder has its own .gitignore too)
+notion-pixellab-cursor-pipeline/node_modules/
+notion-pixellab-cursor-pipeline/.next/
+notion-pixellab-cursor-pipeline/out/
+notion-pixellab-cursor-pipeline/dist-installer/
+notion-pixellab-cursor-pipeline/electron-runtime/tmp-node-expand/
+notion-pixellab-cursor-pipeline/electron-runtime/node-v*-win-x64.zip
+notion-pixellab-cursor-pipeline/electron-runtime/node-win/node.exe
+notion-pixellab-cursor-pipeline/*.tsbuildinfo

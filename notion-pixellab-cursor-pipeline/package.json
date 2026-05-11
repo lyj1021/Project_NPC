@@ -1,0 +1,71 @@
+{
+  "name": "notion-pixellab-cursor-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "standalone:prepare": "node scripts/prepare-standalone.mjs",
+    "electron:runtime": "node scripts/download-node-win.mjs",
+    "electron:dist": "npm run build && npm run standalone:prepare && npm run electron:runtime && electron-builder --win portable --x64",
+    "electron:dist:nsis": "npm run build && npm run standalone:prepare && npm run electron:runtime && electron-builder --win nsis --x64",
+    "electron:dev": "electron electron/main.cjs"
+  },
+  "dependencies": {
+    "@notionhq/client": "^5.20.0",
+    "next": "15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "eslint": "^9",
+    "eslint-config-next": "15.2.4",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "build": {
+    "appId": "com.projectnpc.notion-pixellab-pipeline",
+    "productName": "NPC-Pipeline",
+    "directories": {
+      "output": "dist-installer"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": ".next/standalone",
+        "to": "standalone",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "electron-runtime/node-win",
+        "to": "node-win",
+        "filter": [
+          "node.exe"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "${productName}-${version}-Windows.${ext}"
+    },
+    "compression": "normal"
+  }
+}
